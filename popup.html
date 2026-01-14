@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+
+body {
+  width: 350px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 10px;
+  margin: 0;
+}
+
+.row { display: flex; gap: 5px; align-items: center; margin-bottom: 8px; }
+.row input { margin-bottom: 0; flex: 1; }
+
+/* 字段行的特殊布局 */
+.field-row { display: flex; gap: 4px; }
+.field-name { width: 20%; flex: none !important; }
+.field-selector { width: 35%; flex: auto !important; }
+.field-attr { width: 22%; flex: none; font-size: 11px; } /* 新增属性选择框样式 */
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ddd; padding: 4px; text-align: left; }
+th { background: #eee; position: sticky; top: 0; }
+button { cursor: pointer; padding: 6px 10px; border:none; border-radius:3px; color:#fff; background:#2ed573; }
+.secondary { background: #3742fa; }
+.danger { background: #ff4757; }
+input, select { padding: 5px; border: 1px solid #ccc; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h3>Visual Scraper v2.1</h3>
+
+  <div class="section">
+    <label>1. Root Selector</label>
+    <div class="row">
+      <input type="text" id="root-selector" placeholder="root selector">
+      <button id="btn-select-root" class="secondary" title="Select element">🖱️</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <label>2. Fields</label>
+    <div id="fields-container"></div>
+    <button id="btn-add-field" style="width:100%; margin:5px 0;">+ Add Field</button>
+  </div>
+
+  <div class="section">
+    <button id="btn-scrape">🚀 Run Scraper</button>
+    <button id="btn-export" class="secondary" disabled>💾 Export CSV</button>
+    <button id="btn-clear" class="danger" style="float:right" title="Reset Config">🗑️</button>
+  </div>
+
+  <div class="section" style="border-top: 2px dashed #eee; margin-top: 10px; padding-top: 10px;">
+    <div class="row" style="justify-content: space-between;">
+        <button id="btn-export-config" class="secondary" style="width: 48%; background-color: #f39c12;">📤 Export Config</button>
+        <button id="btn-import-config" class="secondary" style="width: 48%; background-color: #f39c12;">📥 Import Config</button>
+    </div>
+    <input type="file" id="file-input-config" accept=".json" style="display: none;">
+  </div>
+
+  <div id="results-area"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
